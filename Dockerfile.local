@@ -1,0 +1,11 @@
+FROM scratch
+
+# Копируем только необходимые файлы
+COPY bot.py /app/bot.py
+COPY requirements.txt /app/requirements.txt
+
+# Устанавливаем рабочую директорию
+WORKDIR /app
+
+# Запускаем бота (будет работать только если Python установлен в системе)
+CMD ["python3", "bot.py"]

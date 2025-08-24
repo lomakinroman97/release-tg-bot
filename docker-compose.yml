@@ -1,0 +1,27 @@
+services:
+  telegram-bot:
+    build: .
+    container_name: github-release-bot
+    restart: unless-stopped
+    environment:
+      - BOT_TOKEN=8425270301:AAEmeTt9nYr_Z_wi6obaJBfnYDGzUbIU6Zs
+      - PIPELINE_SERVER_URL=http://host.docker.internal:8080
+      - DEFAULT_REPOSITORY=https://github.com/lomakinroman97/simpleAppDay15
+      - DEFAULT_BRANCH=main
+    networks:
+      - bot-network
+    volumes:
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://host.docker.internal:8080/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  bot-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
